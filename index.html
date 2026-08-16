@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Stayed Up For This | The Midnight Spin Cycle</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0c1b;
+            --card-bg: #18142a;
+            --neon-pink: #ff2a85;
+            --neon-blue: #00f0ff;
+            --neon-purple: #b537f2;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Neon Text Effects */
+        .neon-title {
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink);
+        }
+
+        .neon-subtitle {
+            text-transform: uppercase;
+            color: var(--neon-blue);
+            text-shadow: 
+                0 0 5px var(--neon-blue),
+                0 0 15px var(--neon-blue);
+        }
+
+        /* Header Section */
+        header {
+            padding: 2rem 1rem 1.5rem;
+            text-align: center;
+            background: radial-gradient(circle at center, #24143a 0%, var(--bg-dark) 80%);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        header p {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+            border: 2px solid var(--neon-purple);
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .badge {
+            align-self: flex-start;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: #fff;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(255, 42, 133, 0.4);
+        }
+
+        .hero-content h2 {
+            font-size: 1.75rem;
+            line-height: 1.25;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Stream Buttons (Touch Optimized) */
+        .stream-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-stream {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.25 ease;
+            width: 100%;
+        }
+
+        .btn-stream:active {
+            transform: scale(0.98);
+        }
+
+        .btn-stream.spotify { border-color: rgba(29, 185, 84, 0.4); }
+        .btn-stream.amazon { border-color: rgba(0, 168, 225, 0.4); }
+        .btn-stream.youtube { border-color: rgba(255, 0, 0, 0.4); }
+
+        .btn-stream.spotify i { color: #1DB954; }
+        .btn-stream.amazon i { color: #00A8E1; }
+        .btn-stream.youtube i { color: #FF0000; }
+
+        /* Studio Highlights Grid */
+        .hosts-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hosts-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: left;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--neon-pink);
+            margin-bottom: 0.75rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.4rem;
+            font-size: 1.15rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Desktop & Tablet Layout (Screens 768px and wider) */
+        @media (min-width: 768px) {
+            header h1 {
+                font-size: 2.8rem;
+            }
+            header p {
+                font-size: 1.2rem;
+            }
+            .hero {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+            .hero-image-container {
+                margin: 0;
+            }
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+            .stream-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .btn-stream {
+                width: auto;
+            }
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .card {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1 class="neon-title">We Stayed Up For This</h1>
+        <p class="neon-subtitle">The Midnight Spin Cycle</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Hero Section featuring Episode 2 -->
+        <section class="hero">
+            <div class="hero-image-container">
+                <img src="5555.jpg" alt="We Stayed Up For This - Episode 2 Cover Art">
+            </div>
+            
+            <div class="hero-content">
+                <span class="badge">Episode 2 Now Available</span>
+                <h2>Late Nights, Hot Topics & Technical Difficulties</h2>
+                <p>
+                    Join us in the booth for another wild late-night session! We're breaking down life's biggest mysteries, obscure trivia, and whatever happens when you stay up way past your bedtime.
+                </p>
+
+                <h4>Stream Now On:</h4>
+                <div class="stream-links">
+                    <a href="#" class="btn-stream spotify">
+                        <i class="fab fa-spotify"></i> Spotify
+                    </a>
+                    <a href="#" class="btn-stream amazon">
+                        <i class="fab fa-amazon"></i> Amazon Music
+                    </a>
+                    <a href="#" class="btn-stream youtube">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Grid Section -->
+        <section class="hosts-section">
+            <h2 class="neon-subtitle">Inside The Studio</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-microphone-alt"></i></div>
+                    <h3>Late Night Vibes</h3>
+                    <p>Unfiltered conversations, comedy, and deep dives recorded during peak midnight energy.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-dog"></i></div>
+                    <h3>Studio Paws</h3>
+                    <p>Featuring special moral support from our co-pilots keeping the studio running smoothly.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-compact-disc"></i></div>
+                    <h3>Fresh Episodes</h3>
+                    <p>New drops streaming regularly across all major podcast platforms.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 We Stayed Up For This: The Midnight Spin Cycle. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
